@@ -28,6 +28,7 @@ def solve(data):
     edges = [(w << 32) | (u << 16) | v
              for u, v, w in zip(it, it, it) if u != v]
     edges.sort()
+    # parent[root] = -size; parent[child] = parent index (>= 0).
     parent = [-1] * n
     total = 0
     need = n - 1
